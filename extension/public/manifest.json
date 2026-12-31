@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ApplyFlow - Gmail Application Tracker",
+  "version": "0.1.0",
+  "description": "Automatically track job and academic applications from Gmail into Google Sheets.",
+  "permissions": ["identity", "storage", "alarms"],
+  "host_permissions": ["https://gmail.googleapis.com/*", "https://sheets.googleapis.com/*", "http://localhost:8000/*"],
+  "oauth2": {
+    "client_id": "YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.readonly",
+      "https://www.googleapis.com/auth/spreadsheets"
+    ]
+  },
+  "background": { "service_worker": "assets/background.js", "type": "module" },
+  "action": { "default_popup": "index.html", "default_title": "ApplyFlow" },
+  "options_page": "options.html"
+}
