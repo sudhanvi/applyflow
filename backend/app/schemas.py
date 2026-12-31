@@ -1,20 +1,9 @@
-from datetime import date
 from typing import Literal
 from pydantic import BaseModel, Field
 
 ApplicationType = Literal["Job", "Internship", "PhD", "Research Assistantship", "Postdoc", "Other"]
-EventType = Literal[
-    "APPLICATION_RECEIVED", "UNDER_REVIEW", "ASSESSMENT_INVITATION",
-    "SHORTLISTED", "INTERVIEW_INVITATION", "INTERVIEW_SCHEDULED",
-    "INTERVIEW_RESCHEDULED", "INTERVIEW_COMPLETED", "OFFER_RECEIVED",
-    "OFFER_REVISED", "OFFER_ACCEPTED", "OFFER_DECLINED", "REJECTION",
-    "APPLICATION_WITHDRAWN", "POSITION_CLOSED", "OTHER"
-]
-ApplicationStatus = Literal[
-    "Applied", "Under Review", "Assessment", "Shortlisted", "Interview",
-    "Offer Received", "Accepted", "Declined", "Rejected", "Withdrawn",
-    "Closed", "Needs Review"
-]
+EventType = Literal["APPLICATION_RECEIVED","UNDER_REVIEW","ASSESSMENT_INVITATION","SHORTLISTED","INTERVIEW_INVITATION","INTERVIEW_SCHEDULED","INTERVIEW_RESCHEDULED","INTERVIEW_COMPLETED","OFFER_RECEIVED","OFFER_REVISED","OFFER_ACCEPTED","OFFER_DECLINED","REJECTION","APPLICATION_WITHDRAWN","POSITION_CLOSED","OTHER"]
+ApplicationStatus = Literal["Applied","Under Review","Assessment","Shortlisted","Interview","Offer Received","Accepted","Declined","Rejected","Withdrawn","Closed","Needs Review"]
 
 class ClassificationRequest(BaseModel):
     subject: str = Field(default="", max_length=1000)
